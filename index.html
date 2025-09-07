@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>家常菜谱大全</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background-color: #f9f6f2;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+        }
+        
+        h1 {
+            color: #ff4b2b;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .description {
+            color: #666;
+            font-size: 1.1rem;
+        }
+        
+        .recipe-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .card-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .card-content {
+            padding: 20px;
+        }
+        
+        .card h3 {
+            color: #ff4b2b;
+            margin-bottom: 10px;
+        }
+        
+        .card p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .tag {
+            display: inline-block;
+            background: #ffefed;
+            color: #ff4b2b;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-right: 5px;
+        }
+        
+        .recipe-detail {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            display: none;
+            margin-bottom: 40px;
+        }
+        
+        .back-button {
+            display: inline-block;
+            background: #ff4b2b;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+        
+        .detail-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .detail-header h2 {
+            color: #ff4b2b;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .detail-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .ingredients, .steps {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .ingredients {
+            background: #fff6f6;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        .steps {
+            background: #f0f9ff;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        h3 {
+            color: #ff4b2b;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ff4b2b;
+        }
+        
+        ul, ol {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+        
+        li {
+            margin-bottom: 10px;
+        }
+        
+        .video-container {
+            margin-top: 30px;
+        }
+        
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            margin-top: 40px;
+        }
+        
+        @media (max-width: 768px) {
+            .recipe-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .detail-content {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>家常菜谱大全</h1>
+            <p class="description">简单易学的家常菜，让您轻松成为厨房高手</p>
+        </header>
+        
+        <div class="recipe-cards">
+            <div class="card" onclick="showRecipe('recipe1')">
+                <div class="card-img" style="background-image: url('./img/鱼香肉丝.png');"></div>
+                <div class="card-content">
+                    <h3>鱼香肉丝</h3>
+                    <p>酸甜辣鲜，层次丰富，米饭杀手</p>
+                </div>
+            </div>
+            
+            <div class="card" onclick="showRecipe('recipe2')">
+                <div class="card-img" style="background-image: url('./img/糖醋茄子.jpg');"></div>
+                <div class="card-content">
+                    <h3>糖醋茄子</h3>
+                    <p>家常美味，酸甜酥软，老少皆宜</p>
+                </div>
+            </div>
+            
+            <div class="card" onclick="showRecipe('recipe3')">
+                <div class="card-img" style="background-image: url('./img/孜然排骨.jpg');"></div>
+                <div class="card-content">
+                    <h3>孜然排骨</h3>
+                    <p>骨香肉嫩，孜然味浓，回味无穷</p>
+                </div>
+            </div>
+			
+        </div>
+        
+        <!-- 鱼香肉丝详情 -->
+        <div id="recipe1" class="recipe-detail">
+            <button class="back-button" onclick="hideRecipes()">← 返回菜谱列表</button>
+            
+            <div class="detail-header">
+                <h2>鱼香肉丝</h2>
+                <p>酸甜辣鲜，层次丰富，米饭杀手</p>
+            </div>
+            
+            <div class="detail-content">
+                <div class="ingredients">
+                    <h3>食材准备（2人份）</h3>
+                    <ul>
+                        <li>里脊肉：约300克</li>
+						<li>胡萝卜，青椒，木耳：分别等量</li>
+                        <li>鸡蛋清：1个</li>
+                        <li>食用油：3勺</li>
+                        <li>盐：1/3勺，约1g</li>
+						<li>清水：1勺</li>
+                        <li>玉米淀粉：1勺</li>
+						<li>大蒜，姜：4瓣大蒜，3片姜</li>
+                        <li>豆瓣酱：1勺</li>
+                        <li>鱼香汁：白糖满满一勺，米醋2勺，老抽半勺，清水5勺，玉米淀粉半勺</li>
+                    </ul>
+                </div>
+                
+                <div class="steps">
+                    <h3>详细步骤</h3>
+                    <ol>
+                        <li><strong>腌肉：里脊肉顺着纹理切成丝，冷水冲洗，用手拽干水分，加入1/3勺盐和1勺清水，
+						    给它抓至黏稠，接着加入鸡蛋清，1勺玉米淀粉再次抓匀，最后加入3勺食用油</strong></li>
+                        <li><strong>调汁：将白糖满满一勺，米醋2勺，生抽半勺，清水5勺和玉米淀粉半勺放入碗中搅拌均匀即可</strong></li>
+                        <li><strong>切配菜：胡萝卜切丝，木耳切丝，青椒切丝</strong></li>
+						<li><strong>滑肉丝：起锅烧油，筷子插入冒泡即可，下入腌好的肉丝，快速搅动20秒捞出锅少留些底油</strong></li>
+                        <li><strong>炒制：放入1勺豆瓣酱小火炒，加入蒜，姜爆炒，接着倒入配菜，炒至断生，1分钟左右倒入滑好的肉丝，鱼香汁搅拌倒入锅中，大火翻炒均匀即可出锅</strong></li>
+					</ol>
+                </div>
+            </div>
+            
+            <div class="video-container">
+                <h3>视频教程</h3>
+                <p>以下是一个详细的鱼香肉丝制作视频，来自B站：</p>
+                <div class="video-wrapper">
+                    <iframe src="//player.bilibili.com/player.html?isOutside=true&aid=1855859681&bvid=BV1cs421M7AM&cid=1592480946&p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>
+                </div>
+				
+				
+            </div>
+        </div>
+        
+        <!-- 糖醋茄子详情 -->
+        <div id="recipe2" class="recipe-detail">
+            <button class="back-button" onclick="hideRecipes()">← 返回菜谱列表</button>
+            
+            <div class="detail-header">
+                <h2>糖醋茄子</h2>
+                <p>家常美味，酸甜酥软，老少皆宜</p>
+            </div>
+            
+            <div class="detail-content">
+                <div class="ingredients">
+                    <h3>食材准备（3-4人份）</h3>
+                    <ul>
+                        <li>茄子：1个</li>
+                        <li>淀粉：若干</li>
+                        <li>糖醋汁：两勺生抽，两勺白糖，4勺醋，5勺清水，1勺淀粉</li>
+                        <li>清水：适量</li>
+                        <li>食用油：适量</li>
+                    </ul>
+                </div>
+                
+                <div class="steps">
+                    <h3>详细步骤</h3>
+                    <ol>
+                        <li><strong>准备工作：</strong>茄子切成滚刀块，防水盆中，用清水浸泡5分钟，接着捞出，加入淀粉直到茄块上都裹上淀粉</li>
+                        <li><strong>炸制：</strong>锅中加入多一些油，烧热后倒入切块，炸至金黄即可捞出</li>
+                        <li><strong>熬糖醋汁：</strong>起锅烧少量油，将糖醋汁搅拌均匀倒入锅中，小火满满熬制并用铲子不停搅拌直至有些浓稠</li>
+                        <li><strong>出锅：</strong>倒入炸好的茄子，翻版均匀即可出锅</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <div class="video-container">
+                <h3>视频教程</h3>
+                <p>以下是一个详细的糖醋茄子制作视频，来自B站：</p>
+                <div class="video-wrapper">
+                    <iframe src="//player.bilibili.com/player.html?isOutside=true&aid=554319144&bvid=BV1Xv4y1A7xB&cid=726374823&p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>
+                </div>
+            </div>
+		</div>
+			
+			<!-- 孜然排骨详情 -->
+			<div id="recipe3" class="recipe-detail">
+			    <button class="back-button" onclick="hideRecipes()">← 返回菜谱列表</button>
+			    
+			    <div class="detail-header">
+			        <h2>孜然排骨</h2>
+			        <p>骨香肉嫩，孜然味浓，回味无穷</p>
+			    </div>
+			    
+			    <div class="detail-content">
+			        <div class="ingredients">
+			            <h3>食材准备（2人份）</h3>
+			            <ul>
+			                <li>排骨：两人分量</li>
+			                <li>盐：一茶勺</li>
+			                <li>小葱:少许</li>
+			                <li>蒜水：一小碗</li>
+			                <li>小苏打：少量</li>
+							<li>姜：4片</li>
+							<li>生抽：2勺</li>
+							<li>白胡椒粉：少许</li>
+							<li>白糖：2茶勺</li>
+							<li>淀粉：少许</li>
+							<li>专用孜然烧烤料</li>
+			            </ul>
+			        </div>
+			        
+			        <div class="steps">
+			            <h3>详细步骤</h3>
+			            <ol>
+			                <li><strong>准备工作：</strong>排骨放入盆中，加入大把的盐，加入一点面粉，把血水牢牢抓住，浸泡10-15分钟后捞出，用卫生纸吸干表面水分</li>
+			                <li><strong>腌制：</strong>将肉放入盆中，加入小葱，姜片，2勺生抽，一小碗蒜水，1茶勺盐，2茶勺白糖，胡椒粉少许，小苏打少许，搅拌均匀，腌制10分钟</li>
+			                <li><strong>蒸制：</strong>大火烧开，将排骨放在蒸笼上，蒸15分钟左右</li>
+			                <li><strong>煎炸：</strong>起锅烧油，少许油，放入排骨，两面炸的金黄，关火加入专用孜然粉，翻炒几下即可出锅</li>
+			            </ol>
+			        </div>
+			    </div>
+			    
+			    <div class="video-container">
+			        <h3>视频教程</h3>
+			        <p>以下是一个详细的孜然排骨制作视频，来自B站：</p>
+			        <div class="video-wrapper">
+			            <iframe src="//player.bilibili.com/player.html?isOutside=true&aid=317256374&bvid=BV1SP411W7A6&cid=1236022818&p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>
+			        </div>
+			    </div>
+             </div>
+        </div>
+        <footer>
+            <p>© 2025 家常菜谱大全 | 简单生活，从美食开始</p>
+        </footer>
+    </div>
+
+    <script>
+        function showRecipe(recipeId) {
+            // 隐藏所有菜谱详情
+            var details = document.getElementsByClassName('recipe-detail');
+            for (var i = 0; i < details.length; i++) {
+                details[i].style.display = 'none';
+            }
+            
+            // 隐藏菜谱卡片
+            document.querySelector('.recipe-cards').style.display = 'none';
+            
+            // 显示选中的菜谱详情
+            document.getElementById(recipeId).style.display = 'block';
+            
+            // 滚动到顶部
+            window.scrollTo(0, 0);
+        }
+        
+        function hideRecipes() {
+            // 隐藏所有菜谱详情
+            var details = document.getElementsByClassName('recipe-detail');
+            for (var i = 0; i < details.length; i++) {
+                details[i].style.display = 'none';
+            }
+            
+            // 显示菜谱卡片
+            document.querySelector('.recipe-cards').style.display = 'grid';
+            
+            // 滚动到顶部
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
